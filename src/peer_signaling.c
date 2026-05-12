@@ -1,3 +1,4 @@
+#include "config.h"
 #ifndef DISABLE_PEER_SIGNALING
 #include <assert.h>
 #include <cJSON.h>

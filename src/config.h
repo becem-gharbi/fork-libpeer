@@ -71,6 +71,6 @@
 #endif
 
 // Disable MQTT and HTTP signaling
-// #define DISABLE_PEER_SIGNALING 1
+#define DISABLE_PEER_SIGNALING 1
 
 #endif  // CONFIG_H_

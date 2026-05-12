@@ -1,3 +1,4 @@
+#include "config.h"
 #ifndef DISABLE_PEER_SIGNALING
 #include <stdint.h>
 #include <stdlib.h>
@@ -9,7 +10,6 @@
 #include "mbedtls/ssl.h"
 
 #include <sys/select.h>
-#include "config.h"
 #include "ports.h"
 #include "ssl_transport.h"
 #include "utils.h"
