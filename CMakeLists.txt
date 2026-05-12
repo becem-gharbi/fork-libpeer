@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.16)
 cmake_policy(VERSION 3.16)
 
-include(${CMAKE_CURRENT_LIST_DIR}/third_party/coreHTTP/httpFilePaths.cmake)
-include(${CMAKE_CURRENT_LIST_DIR}/third_party/coreMQTT/mqttFilePaths.cmake)
+# include(${CMAKE_CURRENT_LIST_DIR}/third_party/coreHTTP/httpFilePaths.cmake)
+# include(${CMAKE_CURRENT_LIST_DIR}/third_party/coreMQTT/mqttFilePaths.cmake)
 
 if (DEFINED ENV{IDF_PATH})
   file(GLOB ESP32_CODES "./src/*.c")
@@ -68,43 +68,43 @@ if(ENABLE_TESTS)
   add_subdirectory(tests)
 endif()
 
-ExternalProject_Add(cjson
-  SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/third_party/cJSON
-  CMAKE_ARGS
-    -DCMAKE_C_FLAGS="-fPIC"
-    -DBUILD_SHARED_LIBS=off
-    -DENABLE_CJSON_TEST=off
-    -DCMAKE_INSTALL_PREFIX=${CMAKE_BINARY_DIR}/dist
-    -DCMAKE_TOOLCHAIN_FILE=${CMAKE_TOOLCHAIN_FILE}
-)
+# ExternalProject_Add(cjson
+#   SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/third_party/cJSON
+#   CMAKE_ARGS
+#     -DCMAKE_C_FLAGS="-fPIC"
+#     -DBUILD_SHARED_LIBS=off
+#     -DENABLE_CJSON_TEST=off
+#     -DCMAKE_INSTALL_PREFIX=${CMAKE_BINARY_DIR}/dist
+#     -DCMAKE_TOOLCHAIN_FILE=${CMAKE_TOOLCHAIN_FILE}
+# )
 
-ExternalProject_Add(mbedtls
-  SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/third_party/mbedtls
-  CMAKE_ARGS
-    -DCMAKE_C_FLAGS="-fPIC"
-    -DENABLE_TESTING=off
-    -DENABLE_PROGRAMS=off
-    -DCMAKE_INSTALL_PREFIX=${CMAKE_BINARY_DIR}/dist
-    -DCMAKE_TOOLCHAIN_FILE=${CMAKE_TOOLCHAIN_FILE}
-)
-file(READ ${CMAKE_CURRENT_SOURCE_DIR}/third_party/mbedtls/include/mbedtls/mbedtls_config.h INPUT_CONTENT)
+# ExternalProject_Add(mbedtls
+#   SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/third_party/mbedtls
+#   CMAKE_ARGS
+#     -DCMAKE_C_FLAGS="-fPIC"
+#     -DENABLE_TESTING=off
+#     -DENABLE_PROGRAMS=off
+#     -DCMAKE_INSTALL_PREFIX=${CMAKE_BINARY_DIR}/dist
+#     -DCMAKE_TOOLCHAIN_FILE=${CMAKE_TOOLCHAIN_FILE}
+# )
+# file(READ ${CMAKE_CURRENT_SOURCE_DIR}/third_party/mbedtls/include/mbedtls/mbedtls_config.h INPUT_CONTENT)
 string(REPLACE "//#define MBEDTLS_SSL_DTLS_SRTP" "#define MBEDTLS_SSL_DTLS_SRTP" MODIFIED_CONTENT ${INPUT_CONTENT})
-file(WRITE ${CMAKE_CURRENT_SOURCE_DIR}/third_party/mbedtls/include/mbedtls/mbedtls_config.h ${MODIFIED_CONTENT})
+# file(WRITE ${CMAKE_CURRENT_SOURCE_DIR}/third_party/mbedtls/include/mbedtls/mbedtls_config.h ${MODIFIED_CONTENT})
 
-ExternalProject_Add(srtp2
-  SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/third_party/libsrtp
-  CMAKE_ARGS
-    -DCMAKE_C_FLAGS="-fPIC"
-    -DTEST_APPS=off
-    -DCMAKE_INSTALL_PREFIX=${CMAKE_BINARY_DIR}/dist
-    -DCMAKE_TOOLCHAIN_FILE=${CMAKE_TOOLCHAIN_FILE}
-)
+# ExternalProject_Add(srtp2
+#   SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/third_party/libsrtp
+#   CMAKE_ARGS
+#     -DCMAKE_C_FLAGS="-fPIC"
+#     -DTEST_APPS=off
+#     -DCMAKE_INSTALL_PREFIX=${CMAKE_BINARY_DIR}/dist
+#     -DCMAKE_TOOLCHAIN_FILE=${CMAKE_TOOLCHAIN_FILE}
+# )
 
-ExternalProject_Add(usrsctp
-  SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/third_party/usrsctp
-  CMAKE_ARGS
-    -DCMAKE_C_FLAGS="-fPIC"
-    -Dsctp_build_programs=off
-    -DCMAKE_INSTALL_PREFIX=${CMAKE_BINARY_DIR}/dist
-    -DCMAKE_TOOLCHAIN_FILE=${CMAKE_TOOLCHAIN_FILE}
-)
+# ExternalProject_Add(usrsctp
+#   SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/third_party/usrsctp
+#   CMAKE_ARGS
+#     -DCMAKE_C_FLAGS="-fPIC"
+#     -Dsctp_build_programs=off
+#     -DCMAKE_INSTALL_PREFIX=${CMAKE_BINARY_DIR}/dist
+#     -DCMAKE_TOOLCHAIN_FILE=${CMAKE_TOOLCHAIN_FILE}
+# )
