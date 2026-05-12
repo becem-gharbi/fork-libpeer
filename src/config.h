@@ -8,7 +8,7 @@
 #define CONFIG_MTU (1300)
 
 #ifndef CONFIG_USE_LWIP
-#define CONFIG_USE_LWIP 0
+#define CONFIG_USE_LWIP 1
 #endif
 
 #ifndef CONFIG_MBEDTLS_DEBUG
