@@ -438,7 +438,7 @@ static const char* peer_connection_create_sdp(PeerConnection* pc, SdpType sdp_ty
       break;
     case SDP_TYPE_ANSWER:
       role = DTLS_SRTP_ROLE_CLIENT;
-      pc->agent.mode = AGENT_MODE_CONTROLLED;
+      pc->agent.mode = AGENT_MODE_CONTROLLING;
       break;
     default:
       break;
