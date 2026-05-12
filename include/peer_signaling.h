@@ -1,1 +1,2 @@
-../src/peer_signaling.h
+#pragma once
+#include "../src/peer_signaling.h"

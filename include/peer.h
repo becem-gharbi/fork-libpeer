@@ -1,1 +1,2 @@
-../src/peer.h
+#pragma once
+#include "../src/peer.h"
