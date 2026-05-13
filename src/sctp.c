@@ -573,6 +573,12 @@ int sctp_create_association(Sctp* sctp, DtlsSrtp* dtls_srtp) {
     init_msg.sinit_max_instreams = 300;
     usrsctp_setsockopt(sock, IPPROTO_SCTP, SCTP_INITMSG, &init_msg, sizeof init_msg);
 
+    int sndbuf = SCTP_SNDBUF;
+    int recvbuf = SCTP_RCVBUF;
+    usrsctp_setsockopt(sock, SOL_SOCKET, SO_SNDBUF, &sndbuf, sizeof(sndbuf));
+    usrsctp_setsockopt(sock, SOL_SOCKET, SO_RCVBUF, &recvbuf, sizeof(recvbuf));
+    usrsctp_sysctl_set_sctp_max_chunks_on_queue(SCTP_MAX_CHUNKS_ON_QUEUE);
+
     struct sockaddr_conn sconn;
     memset(&sconn, 0, sizeof(sconn));
     sconn.sconn_family = AF_CONN;

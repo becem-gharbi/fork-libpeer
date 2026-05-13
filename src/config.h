@@ -5,6 +5,9 @@
 // #define CONFIG_DTLS_USE_ECDSA 1
 
 #define SCTP_MTU (1200)
+#define SCTP_SNDBUF (20000)            // Send buffer space (default=1864135)
+#define SCTP_RCVBUF (20000)            // Receive buffer space (default=1864135)
+#define SCTP_MAX_CHUNKS_ON_QUEUE (15)  // Default max chunks on queue per asoc (default=512)
 #define CONFIG_MTU (1300)
 
 #ifndef CONFIG_USE_LWIP
